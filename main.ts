@@ -32,5 +32,13 @@ Variations: fold in 100 g dark chocolate chips and a pinch of cinnamon; or brown
 Tips: the blacker the banana skins, the sweeter the crumb. Stop mixing the moment the flour disappears, or the cake turns tough and sinks. Bake on the lowest shelf so the centre rises evenly instead of doming.`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Competition gate: the recipe must be 1-1000 characters. Fail loudly
+// instead of shipping a text the judge would reject for breaking a gate.
+const MAX_CHARS = 1000;
+if (RECIPE.length < 1 || RECIPE.length > MAX_CHARS) {
+  throw new Error(`recipe is ${RECIPE.length} characters, outside the 1-${MAX_CHARS} gate`);
+}
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'entry.txt'), RECIPE + '\n', 'utf8');
